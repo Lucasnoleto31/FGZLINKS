@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   Tokens de design — Fabricio Goncalvez (skill frontend-design)
+   Tema dark premium. Acento dourado usado com parcimônia (60-30-10).
+   ============================================================ */
+@theme {
+  /* Superfícies / neutros */
+  --color-bg: #09090b;
+  --color-surface: #131316;
+  --color-surface-2: #1b1b1f;
+  --color-line: #27272b;
+  --color-line-strong: #34343a;
+
+  /* Texto */
+  --color-text: #fafafa;
+  --color-muted: #a1a1aa;
+  --color-faint: #71717a;
+
+  /* Primária (ações / marca) */
+  --color-primary: #fafafa;
+  --color-primary-fg: #09090b;
+
+  /* Destaque — laranja da marca (CTA, foco, estado ativo) */
+  --color-accent: #ff5b29;
+  --color-accent-600: #e6491a;
+  --color-accent-fg: #1a0f07; /* texto escuro sobre laranja → contraste AA */
+  --color-accent-soft: rgba(255, 91, 41, 0.12);
+
+  /* Semânticos */
+  --color-success: #34d399;
+  --color-danger: #f87171;
+
+  /* Tipografia */
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Raio e easing */
+  --radius: 0.625rem;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Animações contínuas via CSS (GPU, sincronizadas e suaves) */
+@keyframes fgz-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fgz-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes fgz-marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Textura sutil de fundo: grid fino + glow pontual (sem blobs aleatórios) */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-primary-fg);
+}
+
+/* Foco visível sempre (acessibilidade) */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
